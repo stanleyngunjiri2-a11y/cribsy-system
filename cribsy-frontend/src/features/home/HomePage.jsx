@@ -433,7 +433,7 @@ function HomePage() {
             <h2 className="text-3xl font-bold tracking-tight">Ready to get started?</h2>
             <p className="mt-3 text-sm leading-7 text-green-100">Create your Cribsy account and get started.</p>
           </div>
-          <Link to="/register" className="btn border border-white bg-white px-6 text-brand-900 hover:bg-green-50">
+          <Link to="/register" className="public-cta-button btn border border-white bg-white px-6 hover:bg-green-50">
             Create an account <ArrowRight size={17} />
           </Link>
         </div>
