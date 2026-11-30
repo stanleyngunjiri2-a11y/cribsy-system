@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Users, Building2, UserCheck, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PageHeading from '../../components/shared/PageHeading'
 import StateMessage from '../../components/shared/StateMessage'
 import StatusBadge from '../../components/shared/StatusBadge'
 import { adminAPI } from '../../services/api'
@@ -78,6 +79,23 @@ export default function AdminDashboardPage() {
         {cards.map(({ label, value, icon: Icon }) => (
           <div key={label} className="rounded-2xl border border-[#e8eeeb] bg-white p-5 shadow-[0_3px_14px_rgba(15,23,42,0.03)]">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-brand-800">
+    { label: 'Registered users', value: stats?.total_users ?? 0, icon: Users },
+    { label: 'Landlords', value: stats?.landlords ?? 0, icon: Building2 },
+    { label: 'Tenants', value: stats?.tenants ?? 0, icon: UserCheck },
+    { label: 'Listed properties', value: properties.length, icon: Building2 },
+    { label: 'Pending reviews', value: stats?.properties_pending_approval ?? 0, icon: Clock },
+  ]
+
+  return (
+    <>
+      <PageHeading title="Administrator dashboard" description="Review property listings and manage tenants, landlords and platform activity." />
+
+      {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        {cards.map(({ label, value, icon: Icon }) => (
+          <div key={label} className="surface-card p-5">
+            <div className="flex h-10 w-10 items-center justify-center bg-brand-50 text-brand-800">
               <Icon size={20} />
             </div>
             <p className="mt-4 text-sm text-muted">{label}</p>
@@ -139,11 +157,36 @@ export default function AdminDashboardPage() {
                 <StatusBadge tone="amber">{property.approval_status}</StatusBadge>
               </div>
               <div className="mt-3 flex gap-4">
+      <div className="mt-7 grid gap-6 xl:grid-cols-[2fr_1fr]">
+        <section className="surface-card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border p-5">
+            <div>
+              <h2 className="font-semibold text-ink">Pending property reviews</h2>
+              <p className="mt-1 text-sm text-muted">Approve or reject listings submitted by landlords.</p>
+            </div>
+            <Link to="/admin/properties" className="text-sm font-semibold text-brand-800">
+              All properties
+            </Link>
+          </div>
+
+          {pendingProperties.length === 0 ? (
+            <p className="p-6 text-sm text-muted">There are no pending property reviews.</p>
+          ) : pendingProperties.slice(0, 5).map(property => (
+            <div key={property.id} className="flex flex-col justify-between gap-3 border-b border-border px-5 py-4 last:border-0 sm:flex-row sm:items-center">
+              <div>
+                <p className="font-semibold text-ink">{property.name}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {property.landlord_name || property.landlord?.full_name || property.owner_name || 'Landlord'} · {property.location}
+                </p>
+              </div>
+              <div className="flex items-center gap-4">
+                <StatusBadge tone="amber">{property.approval_status}</StatusBadge>
                 <button
                   type="button"
                   disabled={updating === property.id}
                   onClick={() => reviewProperty(property, 'approved')}
                   className="text-xs font-semibold text-green-700 hover:underline disabled:opacity-50"
+                  className="text-sm font-medium text-green-700 underline disabled:opacity-50"
                 >
                   Approve
                 </button>
@@ -152,6 +195,7 @@ export default function AdminDashboardPage() {
                   disabled={updating === property.id}
                   onClick={() => reviewProperty(property, 'rejected')}
                   className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
+                  className="text-sm font-medium text-red-700 underline disabled:opacity-50"
                 >
                   Reject
                 </button>
@@ -162,6 +206,24 @@ export default function AdminDashboardPage() {
       </div>
 
       <section className="mt-6 overflow-hidden rounded-2xl border border-[#e8eeeb] bg-white shadow-[0_3px_14px_rgba(15,23,42,0.03)]">
+
+        <section className="surface-card overflow-hidden">
+          <div className="border-b border-border p-5">
+            <h2 className="font-semibold text-ink">System management</h2>
+            <p className="mt-1 text-sm text-muted">Open a complete list to manage accounts and listings.</p>
+          </div>
+          <div className="flex flex-col">
+            <Link to="/admin/users" className="border-b border-border px-5 py-4 text-sm font-semibold text-brand-800 hover:bg-slate-50">
+              Manage tenants and landlords
+            </Link>
+            <Link to="/admin/properties" className="px-5 py-4 text-sm font-semibold text-brand-800 hover:bg-slate-50">
+              Manage all properties
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      <section className="surface-card mt-7 overflow-hidden">
         <div className="flex items-center justify-between border-b border-border p-5">
           <div>
             <h2 className="font-semibold text-ink">Recent property submissions</h2>

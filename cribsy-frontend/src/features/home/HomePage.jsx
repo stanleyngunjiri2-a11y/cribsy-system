@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Headset,
+  Building2,
+  CheckCircle2,
   KeyRound,
   MapPin,
   Menu,
@@ -295,6 +297,62 @@ function HomePage() {
               </div>
             </Link>
           ))}
+      <section className="hero-section">
+        <div className="page-container grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
+          <div className="max-w-xl">
+            <div className="mb-6 inline-flex items-center gap-2 border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-800">
+              <span className="h-2 w-2 bg-brand-600" />
+              PROPERTY RENTALS & MANAGEMENT
+            </div>
+
+            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[58px]">
+              A better way to
+              <span className="block text-brand-800">rent and manage</span>
+              property.
+            </h1>
+
+            <p className="mt-6 max-w-lg text-base leading-8 text-slate-600">
+              Cribsy brings tenants, landlords and property managers together
+              with a simpler way to organise rental activities.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/properties" className="btn btn-outline min-h-12 px-6">Browse properties</Link>
+              <Link to="/register" className="btn btn-primary min-h-12 px-6">
+                Get started <ArrowRight size={17} />
+              </Link>
+              <a href="#how-it-works" className="btn btn-outline min-h-12 px-6">
+                Learn how it works
+              </a>
+            </div>
+
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
+              <span className="flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-700" /> Tenant accounts</span>
+              <span className="flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-700" /> Landlord tools</span>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 border border-white bg-white px-3 py-2 text-xs font-semibold text-brand-800 shadow-sm">
+              <MapPin size={15} /> Find your next home
+            </div>
+
+            <div className="hero-building">
+              <div className="hero-window" />
+              <div className="hero-window second" />
+              <div className="hero-door" />
+            </div>
+
+            <div className="absolute bottom-5 left-5 z-10 flex items-center gap-3 border border-border bg-white p-3 shadow-md">
+              <span className="flex h-10 w-10 items-center justify-center bg-brand-50 text-brand-800">
+                <KeyRound size={20} />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink">Your next chapter</span>
+                <span className="mt-0.5 block text-xs text-muted">Starts with finding the right home.</span>
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
