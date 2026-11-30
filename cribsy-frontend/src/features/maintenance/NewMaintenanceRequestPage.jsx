@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 6 - Lynn. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function NewMaintenanceRequestPage() {
-  return <PlaceholderPage title="New maintenance request" owner="Member 6 - Lynn" />
-}
-
-export default NewMaintenanceRequestPage
-=======
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
@@ -67,4 +57,3 @@ export default function NewMaintenanceRequestPage() {
     </>
   )
 }
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313

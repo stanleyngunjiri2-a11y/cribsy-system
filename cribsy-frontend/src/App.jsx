@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-import AppRoutes from './routes/AppRoutes'
-
-function App() {
-  return <AppRoutes />
-=======
 import { Routes, Route, Navigate, Link } from 'react-router-dom'
 
 import HomePage from './features/home/HomePage'
@@ -99,7 +93,6 @@ function App() {
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
 }
 
 export default App

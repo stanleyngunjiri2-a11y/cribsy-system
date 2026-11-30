@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 6 - Lynn. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function AdminUsersPage() {
-  return <PlaceholderPage title="Users" owner="Member 6 - Lynn" />
-}
-
-export default AdminUsersPage
-=======
 import { useEffect, useState } from 'react'
 import { Search } from 'lucide-react'
 import PageHeading from '../../components/shared/PageHeading'
@@ -155,4 +145,3 @@ export default function AdminUsersPage() {
     </>
   )
 }
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313

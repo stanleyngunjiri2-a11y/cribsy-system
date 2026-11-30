@@ -1,15 +1,11 @@
-<<<<<<< HEAD
-// OWNER: Member 2 - Alex. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function HomePage() {
-  return <PlaceholderPage title="Home" owner="Member 2 - Alex" />
-=======
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
+  BadgeCheck,
   Building2,
   CheckCircle2,
+  ClipboardCheck,
+  Headset,
   KeyRound,
   MapPin,
   Menu,
@@ -20,6 +16,7 @@ import {
 import { useState } from 'react'
 import CribsyLogo from '../../components/shared/CribsyLogo'
 import { useAuth } from '../../context/AuthContext'
+import { featuredProperties } from './homedata'
 
 const benefits = [
   {
@@ -47,6 +44,9 @@ const steps = [
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [propertyType, setPropertyType] = useState('')
+  const [budget, setBudget] = useState('')
   const navigate = useNavigate()
   const { user, isAuthenticated, logout } = useAuth()
   const workspace = {
@@ -59,6 +59,15 @@ function HomePage() {
   function handleLogout() {
     logout()
     navigate('/login', { replace: true })
+  }
+
+  function handleSearch(event) {
+    event.preventDefault()
+    const params = new URLSearchParams()
+    if (searchTerm.trim()) params.set('location', searchTerm.trim())
+    if (propertyType) params.set('type', propertyType)
+    if (budget) params.set('max_rent', budget)
+    navigate(`/properties${params.size ? `?${params}` : ''}`)
   }
 
   return (
@@ -128,62 +137,164 @@ function HomePage() {
         )}
       </header>
 
-      <section className="hero-section">
-        <div className="page-container grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
-          <div className="max-w-xl">
-            <div className="mb-6 inline-flex items-center gap-2 border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-800">
-              <span className="h-2 w-2 bg-brand-600" />
-              PROPERTY RENTALS & MANAGEMENT
+      <section className="public-hero relative overflow-hidden">
+        <div className="public-hero-scene" aria-hidden="true">
+          <div className="public-hero-building public-hero-building-back" />
+          <div className="public-hero-building public-hero-building-front" />
+          <div className="public-hero-trees" />
+        </div>
+        <div className="page-container relative z-10 grid items-center gap-10 py-14 md:min-h-[470px] md:grid-cols-[1.1fr_0.9fr] md:py-16">
+          <div className="max-w-2xl text-white">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur">
+              <BadgeCheck size={15} />
+              VERIFIED RENTAL PROPERTIES
             </div>
-
-            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[58px]">
-              A better way to
-              <span className="block text-brand-800">rent and manage</span>
-              property.
+            <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[58px]">
+              Find Your
+              <span className="block text-emerald-200">Perfect Home</span>
             </h1>
-
-            <p className="mt-6 max-w-lg text-base leading-8 text-slate-600">
-              Cribsy brings tenants, landlords and property managers together
-              with a simpler way to organise rental activities.
+            <p className="mt-4 max-w-lg text-sm leading-7 text-white/85 sm:text-base">
+              Modern, secure and affordable homes across the city. Find a place
+              that fits your life and manage your tenancy with confidence.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/properties" className="btn btn-outline min-h-12 px-6">Browse properties</Link>
-              <Link to="/register" className="btn btn-primary min-h-12 px-6">
-                Get started <ArrowRight size={17} />
-              </Link>
-              <a href="#how-it-works" className="btn btn-outline min-h-12 px-6">
-                Learn how it works
-              </a>
-            </div>
-
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
-              <span className="flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-700" /> Tenant accounts</span>
-              <span className="flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-700" /> Landlord tools</span>
+            <form
+              onSubmit={handleSearch}
+              className="mt-7 grid gap-2 rounded-2xl bg-white p-2 text-ink shadow-xl sm:grid-cols-[minmax(160px,1.3fr)_minmax(120px,0.8fr)_minmax(120px,0.8fr)_auto] sm:rounded-full sm:pl-5"
+            >
+              <label className="flex min-w-0 items-center gap-2 px-2">
+                <Search size={18} className="shrink-0 text-brand-800" />
+                <span className="sr-only">Search by location</span>
+                <input
+                  value={searchTerm}
+                  onChange={event => setSearchTerm(event.target.value)}
+                  placeholder="Search by location..."
+                  className="min-w-0 flex-1 border-0 bg-transparent py-2 text-sm outline-none placeholder:text-slate-400"
+                />
+              </label>
+              <label className="border-t border-border px-3 py-1 sm:border-l sm:border-t-0 sm:px-5">
+                <span className="sr-only">Property type</span>
+                <select
+                  value={propertyType}
+                  onChange={event => setPropertyType(event.target.value)}
+                  className="w-full bg-transparent py-2 text-sm text-slate-600 outline-none"
+                >
+                  <option value="">Any type</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="House">House</option>
+                  <option value="Bedsitter">Bedsitter</option>
+                </select>
+              </label>
+              <label className="border-t border-border px-3 py-1 sm:border-l sm:border-t-0">
+                <span className="sr-only">Maximum monthly rent</span>
+                <select
+                  value={budget}
+                  onChange={event => setBudget(event.target.value)}
+                  className="w-full bg-transparent py-2 text-sm text-slate-600 outline-none"
+                >
+                  <option value="">Any budget</option>
+                  <option value="20000">Up to KES 20,000</option>
+                  <option value="40000">Up to KES 40,000</option>
+                  <option value="60000">Up to KES 60,000</option>
+                </select>
+              </label>
+              <button type="submit" className="public-search-button btn btn-primary justify-self-start rounded-full sm:ml-1">
+                Search
+              </button>
+            </form>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80">
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={15} /> Verified listings</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={15} /> Easy applications</span>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 border border-white bg-white px-3 py-2 text-xs font-semibold text-brand-800 shadow-sm">
-              <MapPin size={15} /> Find your next home
+          <div className="relative hidden min-h-[310px] md:block" aria-hidden="true">
+            <div className="absolute right-0 top-4 h-[290px] w-[82%] rounded-[36%_36%_8%_8%] border border-white/30 bg-white/10 p-4 shadow-2xl backdrop-blur-sm">
+              <div className="h-full rounded-[32%_32%_5%_5%] border border-white/50 bg-gradient-to-b from-emerald-100/70 to-emerald-950/20">
+                <div className="mx-auto mt-8 grid h-[73%] w-[78%] grid-cols-3 gap-3 border-x-[7px] border-t-[7px] border-emerald-950/70 bg-emerald-950/50 p-3">
+                  {Array.from({ length: 9 }, (_, index) => (
+                    <span key={index} className="rounded-sm border border-white/60 bg-sky-100/75 shadow-inner" />
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <div className="hero-building">
-              <div className="hero-window" />
-              <div className="hero-window second" />
-              <div className="hero-door" />
-            </div>
-
-            <div className="absolute bottom-5 left-5 z-10 flex items-center gap-3 border border-border bg-white p-3 shadow-md">
-              <span className="flex h-10 w-10 items-center justify-center bg-brand-50 text-brand-800">
+            <div className="absolute bottom-3 left-2 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xl">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-brand-800">
                 <KeyRound size={20} />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-ink">Your next chapter</span>
-                <span className="mt-0.5 block text-xs text-muted">Starts with finding the right home.</span>
+                <span className="block text-sm font-semibold text-ink">A place to call home</span>
+                <span className="mt-0.5 block text-xs text-muted">Browse homes near you</span>
               </span>
             </div>
+            <div className="absolute right-0 top-0 rounded-full bg-white px-4 py-2 text-xs font-semibold text-brand-900 shadow-lg">
+              <MapPin size={14} className="mr-1 inline" /> Nairobi & beyond
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-label="Why choose Cribsy" className="border-b border-border bg-white">
+        <div className="page-container grid gap-5 py-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [ShieldCheck, 'Verified properties', 'Trusted and secure'],
+            [ClipboardCheck, 'Easy applications', 'Apply in minutes'],
+            [Headset, '24/7 support', "We're here to help"],
+            [BadgeCheck, 'Transparent pricing', 'No hidden fees'],
+          ].map(([Icon, title, caption]) => (
+            <div key={title} className="flex items-center gap-3 px-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-800">
+                <Icon size={19} />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink">{title}</span>
+                <span className="mt-0.5 block text-xs text-muted">{caption}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-container py-12 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">HANDPICKED FOR YOU</p>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Featured properties</h2>
+          </div>
+          <Link to="/properties" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-800">
+            View all properties <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProperties.map((property, index) => (
+            <Link
+              key={property.id}
+              to="/properties"
+              className="group overflow-hidden rounded-2xl border border-[#e8eeeb] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className={`property-preview property-preview-${index + 1}`}>
+                <span className="absolute left-4 top-4 rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white">
+                  For rent
+                </span>
+                <span className="property-preview-building" aria-hidden="true" />
+              </div>
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-semibold text-ink group-hover:text-brand-800">{property.name}</h3>
+                    <p className="mt-1 flex items-center gap-1 text-sm text-muted">
+                      <MapPin size={14} /> {property.location}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-emerald-50 p-2 text-brand-800"><ArrowRight size={16} /></span>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+                  <span className="text-sm text-muted">{property.bedrooms} bedrooms · {property.type}</span>
+                  <span className="font-bold text-brand-900">KES {Number(property.rent).toLocaleString('en-KE')}<span className="font-normal text-muted"> / mo</span></span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -286,7 +397,6 @@ function HomePage() {
       </footer>
     </main>
   )
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
 }
 
 export default HomePage

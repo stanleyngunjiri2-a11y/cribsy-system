@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 1 - Stanley. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function ForgotPasswordPage() {
-  return <PlaceholderPage title="Forgot password" owner="Member 1 - Stanley" />
-=======
 // OWNER: Member 1 - Stanley.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -78,7 +71,6 @@ function ForgotPasswordPage() {
       )}
     </AuthCard>
   )
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
 }
 
 export default ForgotPasswordPage

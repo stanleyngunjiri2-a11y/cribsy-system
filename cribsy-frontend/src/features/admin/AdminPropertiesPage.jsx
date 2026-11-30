@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 6 - Lynn. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function AdminPropertiesPage() {
-  return <PlaceholderPage title="Properties overview" owner="Member 6 - Lynn" />
-}
-
-export default AdminPropertiesPage
-=======
 import { useEffect, useState } from 'react'
 import PageHeading from '../../components/shared/PageHeading'
 import StatusBadge from '../../components/shared/StatusBadge'
@@ -140,4 +130,3 @@ export default function AdminPropertiesPage() {
     </>
   )
 }
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313

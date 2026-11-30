@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 1 - Stanley. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function RegisterPage() {
-  return <PlaceholderPage title="Register" owner="Member 1 - Stanley" />
-=======
 // OWNER: Member 1 - Stanley.
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -165,7 +158,6 @@ function RegisterPage() {
       </form>
     </AuthCard>
   )
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
 }
 
 export default RegisterPage

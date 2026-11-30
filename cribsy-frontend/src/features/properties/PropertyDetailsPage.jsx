@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 3 - Quincy. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function PropertyDetailsPage() {
-  return <PlaceholderPage title="Property details" owner="Member 3 - Quincy" />
-=======
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Bath, BedDouble, MapPin, ShieldCheck } from 'lucide-react'
@@ -196,7 +189,6 @@ function PropertyDetailsPage() {
       </div>
     </main>
   )
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
 }
 
 export default PropertyDetailsPage

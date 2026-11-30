@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-// OWNER: Member 6 - Lynn. Replace this placeholder with the real page.
-import PlaceholderPage from '../../components/shared/PlaceholderPage'
-
-function LandlordMaintenancePage() {
-  return <PlaceholderPage title="Maintenance requests" owner="Member 6 - Lynn" />
-}
-
-export default LandlordMaintenancePage
-=======
 import { useEffect, useState } from 'react'
 import { Wrench } from 'lucide-react'
 import PageHeading from '../../components/shared/PageHeading'
@@ -85,4 +75,3 @@ export default function LandlordMaintenancePage() {
     </>
   )
 }
->>>>>>> 37e1eabc769c4978f1fe1ae9d881592b0ecbc313
