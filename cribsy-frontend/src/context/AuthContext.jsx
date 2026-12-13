@@ -57,6 +57,9 @@ export function AuthProvider({ children }) {
   const login = async (email, password) =>
     authAPI.login({ email, password })
 
+  const googleLogin = async payload =>
+    authAPI.googleLogin(payload)
+
   const verifyLogin = async (email, code) => {
     const response = await authAPI.verify({ email, code })
 
@@ -65,11 +68,18 @@ export function AuthProvider({ children }) {
     }
 
     setToken(response.access_token)
-    setUser(response.user || null)
 
-    if (!response.user) await refreshUser()
+    const authenticatedUser = response.user || await refreshUser()
 
-    return response
+    if (response.user) setUser(response.user)
+
+    if (!authenticatedUser?.role) {
+      clearToken()
+      setUser(null)
+      throw new Error('Unable to determine your account role. Please sign in again.')
+    }
+
+    return { ...response, user: authenticatedUser }
   }
 
   const logout = () => {
@@ -90,6 +100,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(user && getToken()),
     register,
     login,
+    googleLogin,
     verifyLogin,
     logout,
     refreshUser,

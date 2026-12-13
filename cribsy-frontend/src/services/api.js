@@ -33,6 +33,7 @@ export const put = data => ({ method: 'PUT', body: JSON.stringify(data) })
 export const authAPI = {
   register: data => apiRequest('/api/auth/register', post(data)),
   login: data => apiRequest('/api/auth/login', post(data)),
+  googleLogin: data => apiRequest('/api/auth/google', post(data)),
   verify: data => apiRequest('/api/auth/verify', post(data)),
   forgotPassword: data => apiRequest('/api/auth/forgot-password', post(data)),
   resetPassword: data => apiRequest('/api/auth/reset-password', post(data)),
