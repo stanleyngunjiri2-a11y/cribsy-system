@@ -75,6 +75,13 @@ export const landlordAPI = {
   maintenance: () => apiRequest('/api/landlord/maintenance'),
   updateMaintenance: (id, status) => apiRequest(`/api/landlord/maintenance/${id}`, patch({ status })),
   payments: () => apiRequest('/api/landlord/payments'),
+  financialSummary: params =>
+    apiRequest(`/api/landlord/financial-summary?${new URLSearchParams(params)}`),
+  rentSchedules: () => apiRequest('/api/landlord/rent-schedules'),
+  createRentSchedule: data => apiRequest('/api/landlord/rent-schedules', post(data)),
+  invoices: params => apiRequest(`/api/landlord/invoices?${new URLSearchParams(params)}`),
+  expenses: params => apiRequest(`/api/landlord/expenses?${new URLSearchParams(params)}`),
+  createExpense: data => apiRequest('/api/landlord/expenses', post(data)),
 }
 
 export const adminAPI = {

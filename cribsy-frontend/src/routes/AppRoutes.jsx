@@ -18,6 +18,7 @@ import MyPropertiesPage from '../features/landlord/MyPropertiesPage'
 import AddPropertyPage from '../features/landlord/AddPropertyPage'
 import EditPropertyPage from '../features/landlord/EditPropertyPage'
 import LandlordTenantsPage from '../features/landlord/LandlordTenantsPage'
+import LandlordFinancesPage from '../features/landlord/LandlordFinancesPage'
 import TenantDashboardPage from '../features/tenant/TenantDashboardPage'
 import RentHistoryPage from '../features/tenant/RentHistoryPage'
 import PaymentDetailsPage from '../features/tenant/PaymentDetailsPage'
@@ -49,6 +50,7 @@ function AppRoutes() {
         <Route path="properties/new" element={<AddPropertyPage />} />
         <Route path="properties/:id/edit" element={<EditPropertyPage />} />
         <Route path="tenants" element={<LandlordTenantsPage />} />
+        <Route path="finances" element={<LandlordFinancesPage />} />
         <Route path="maintenance" element={<LandlordMaintenancePage />} />
       </Route>
 
